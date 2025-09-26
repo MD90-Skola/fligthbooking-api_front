@@ -1,0 +1,243 @@
+/* ================================
+   GLOBAL THEME & SKY / CLOUDS BG
+   ================================ */
+
+/* Välj ETT av följande:
+   1) Om din SVG ligger i /public/cloud.svg – avkommentera raden nedan:
+      :root { --clouds-url: url("/cloud.svg"); }
+
+   2) Om du importerar i main.tsx/js:
+      import cloudsUrl from "./assets/clouds.svg"
+      document.documentElement.style.setProperty('--clouds-url', `url("${cloudsUrl}")`);
+*/
+:root {
+  --clouds-url: url("public/cloud.svg"); /* ändra till tom sträng om du sätter via JS */
+  --bg-grad: linear-gradient(180deg, #7cc8ff 0%, #3b82f6 60%, #2563eb 100%);
+  --ink: #0f2747;
+  --muted: #4f6785;
+  --card: #ffffff;
+  --ring: rgba(15,39,71,.10);
+  --shadow-1: 0 1px 2px rgba(15,39,71,.06), 0 6px 24px rgba(15,39,71,.08);
+  --shadow-2: 0 6px 14px rgba(15,39,71,.10), 0 16px 40px rgba(15,39,71,.12);
+  --radius: 16px;
+  --container: 1200px;
+  --gap: 12px;
+  --pad: 16px;
+}
+
+/* Reset/sanity */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* SKY + CLOUDS */
+  background:
+          var(--clouds-url) center / cover no-repeat fixed,
+          var(--bg-grad);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtil vignette för kontrast ovanpå bakgrunden */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 15%, rgba(0,0,0,0.10), rgba(0,0,0,0.22));
+  backdrop-filter: blur(.5px);
+  z-index: 0;
+}
+
+/* Se till att appen hamnar över vignette-lagret */
+#root, .app { position: relative; z-index: 1; }
+
+/* Bas-typografi (kan justeras efter din smak) */
+body, input, button, select, textarea {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* ================================
+   LAYOUT CONTAINERS
+   ================================ */
+
+.container,
+.flights-container,
+.sortbar-wrap {
+  width: min(var(--container), 100%);
+  margin-inline: auto;
+  padding-inline: 12px;
+}
+
+/* En generell grid-helper */
+.grid {
+  display: grid;
+  gap: var(--gap);
+  margin-inline: auto;
+}
+
+/* Responsivt kort-grid (ändra minmax vid behov) */
+.grid.cards {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+/* ================================
+   SORTBAR / SÖK
+   ================================ */
+
+.sortbar {
+  padding: 6px 0 14px;
+}
+
+.sortbar .row {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr auto;
+  gap: var(--gap);
+  align-items: center;
+}
+
+/* Smalare sökfält så allt får plats i body */
+.sortbar input[type="search"],
+.sortbar input[type="text"] {
+  width: 100%;
+  max-width: 280px; /* <- smal */
+  padding: 10px 12px;
+  border: 1px solid var(--ring);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  outline: none;
+}
+
+.sortbar select {
+  max-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid var(--ring);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.sortbar .actions button,
+.sortbar button {
+  border: 1px solid var(--ring);
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+/* Mobilstackning */
+@media (max-width: 900px) {
+  .sortbar .row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sortbar input[type="search"],
+  .sortbar input[type="text"] {
+    max-width: 100%;
+  }
+}
+
+/* ================================
+   CARDS / TICKETS
+   ================================ */
+
+.card,
+.flight-card,
+.ticket,
+.flight-ticket,
+.card-surface {
+  background: var(--card);
+  border: 1px solid var(--ring);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: var(--pad);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.card:hover,
+.flight-card:hover,
+.ticket:hover,
+.flight-ticket:hover,
+.card-surface:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.text-muted { color: var(--muted); }
+
+/* ================================
+   CHAT – FIXA FULA/TOMMA BUBBLOR
+   ================================ */
+
+.chat,
+.chat__panel { position: relative; z-index: 1; }
+
+.msg, .chat__row { display: flex; gap: 8px; margin: 10px 0; }
+
+.bubble,
+.chat__msg {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f0f4ff;
+  color: var(--ink);
+  border: 1px solid var(--ring);
+  max-width: 80%;
+  line-height: 1.3;
+}
+
+/* Dölj oavsiktliga/tomma bubblor */
+.bubble:empty,
+.chat__msg:empty { display: none; }
+
+/* Varianter (valfritt) */
+.chat__msg--you { margin-left: auto; background: #e7f0ff; }
+.chat__msg--bot { margin-right: auto; background: #f2f6fb; }
+
+.chat__input {
+  display: flex; gap: 8px; padding: 12px;
+  border-top: 1px solid var(--ring);
+  background: #f9fbff;
+  border-bottom-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+}
+.chat__input .input {
+  flex: 1;
+  border: 1px solid var(--ring);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+/* ================================
+   UTILITIES
+   ================================ */
+
+.center { display: grid; place-items: center; }
+.hidden { display: none !important; }
+.w-full { width: 100%; }
+.max-w { max-width: var(--container); }
+.pad { padding: var(--pad); }
+.mt { margin-top: var(--pad); }
+.mb { margin-bottom: var(--pad); }
+
+
+body{
+  margin: 0;
+  /* ENDAST SVG som bakgrundsbild, utspänd */
+  background-size: 100% 100%;                   /* stretch i både bredd & höjd */
+  background-repeat: no-repeat;                 /* ingen upprepning */
+  background-position: center top;
+  background-attachment: fixed;                 /* valfritt (parallax-liknande) */
+
+  /* om du vill ha en färg/gradient bakom SVG:n, använd background-color istället
+     för ett extra background-lager (så undviker du “dubbelt” intryck) */
+  background-color: #7cc8ff; /* enkel fallbackfärg */
+}

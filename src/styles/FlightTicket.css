@@ -1,0 +1,42 @@
+.ticket {
+    position: relative;
+    overflow: hidden;
+    background:
+            radial-gradient(12px 12px at 20px 20px, transparent 98%, rgba(0,0,0,.03) 0) top left,
+            radial-gradient(12px 12px at calc(100% - 20px) 20px, transparent 98%, rgba(0,0,0,.03) 0) top right;
+    background-size: 50% 30px;
+    background-repeat: no-repeat;
+}
+
+.ticket__header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; background: var(--card-alt);
+    border-bottom: 1px dashed rgba(0,0,0,.08);
+}
+.ticket__route { display: flex; gap: 12px; align-items: baseline; }
+.ticket__route .code { font-weight: 800; color: var(--sky-700); }
+.ticket__route .to { font-size: 14px; color: var(--ink-700); }
+
+.badge {
+    padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    border: 1px solid var(--ring); background: #fff;
+}
+.bad--booked { color: #fff; background: var(--err); border-color: var(--err); }
+.bad--avail { color: #065f46; background: #d1fae5; border-color: #34d399; }
+
+.ticket__body {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 14px 16px;
+}
+.col .label { font-size: 11px; color: var(--ink-500); }
+.col .value { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.value.price { color: var(--ink-900); }
+
+.ticket__footer {
+    display: flex; justify-content: flex-end; gap: 10px; padding: 12px 16px;
+    border-top: 1px dashed rgba(0,0,0,.08);
+}
+.cta {
+    border: none; padding: 9px 14px; border-radius: 12px; cursor: pointer; font-weight: 700;
+}
+.cta.book { background: #e6fff4; color: #065f46; border: 1px solid #34d399; }
+.cta.cancel { background: #ffecec; color: #7f1d1d; border: 1px solid #ef4444; }

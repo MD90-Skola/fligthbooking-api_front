@@ -1,0 +1,10 @@
+.chat__msg{
+    max-width: 82%; padding: 10px 12px; margin: 6px 0; border-radius: 12px;
+    word-wrap: break-word; white-space: pre-wrap;
+    background: #f7fafc; color: var(--ink);
+    border: 1px solid var(--ring);
+    box-shadow: none;   /* ta bort ring */
+    outline: none;
+}
+.chat__msg--you{ margin-left:auto; background:#e6f0ff; }
+.chat__msg--bot{ margin-right:auto; background:#f7fafc; }
