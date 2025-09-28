@@ -1,8 +1,0 @@
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 16px;
-}
-.grid-empty, .grid-loading {
-    max-width: 1200px; margin: 24px auto; text-align: center; color: var(--ink-700);
-}

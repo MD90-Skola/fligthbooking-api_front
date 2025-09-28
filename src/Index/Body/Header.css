@@ -1,0 +1,24 @@
+.navbar-brand {
+    position: relative;
+}
+
+.navbar-brand .brand-logo {
+    position: absolute;
+    top: -16px;   /* flytta upp om du vill */
+    left: 0;
+    height: 44px; /* storlek på loggan */
+    width: auto;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

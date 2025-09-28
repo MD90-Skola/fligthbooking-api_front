@@ -1,0 +1,154 @@
+/* === Card Chosen (hero) === */
+
+
+
+.card.hero {
+    height: 150px;
+
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    overflow: hidden;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+    min-height: 320px; /* höjd för desktopkänsla */
+    background: #0b43d6; /* fallback bakom bilden */
+}
+
+/* Vänstra halvan: bild */
+.card.hero .hero-img {
+    width: 50%;
+    height: auto;
+    object-fit: cover;
+    /* Fyll hela höjden även om bilden är “kortare” */
+    aspect-ratio: 16 / 9;             /* hjälper vid initial layout */
+}
+
+.card.hero .hero-img,
+.card.hero .hero-body {
+    /* Se till att hörn verkligen klipps */
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+/* Högra halvan: blå panel */
+.card.hero .hero-body {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
+    color: #fff;
+    background: linear-gradient(135deg, #0b43d6 0%, #0047ff 55%, #0038c4 100%);
+}
+
+/* Rubriken */
+.card.hero .hero-body h2 {
+    margin: 0 0 8px 0;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.2px;
+    font-size: clamp(20px, 2.2vw, 36px);
+}
+
+/* Rad med “Flygresor, enkelresa” + pris till höger */
+.card.hero .hero-sub {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.card.hero .hero-sub span:first-child {
+    opacity: 0.95;
+    font-weight: 600;
+    font-size: clamp(12px, 1.1vw, 16px);
+}
+
+/* Stor pris-typografi (“FRÅN 449 kr”) */
+.card.hero .hero-price {
+    font-weight: 800;
+    font-size: clamp(22px, 5.2vw, 56px);
+    white-space: nowrap;
+    line-height: 1;
+}
+
+/* Metadata-raden (rutt + tider) */
+.card.hero .hero-meta {
+    margin: 0;
+    opacity: 0.95;
+    font-size: clamp(12px, 1vw, 15px);
+}
+
+/* CTA-sektion – fäst mot botten via flex */
+.card.hero .hero-cta {
+    margin-top: auto; /* 👈 gör att knappen trycks ned till botten */
+    padding-top: 8px;
+}
+
+/* Primärknapp – egen stil även om Bootstrap finns */
+.card.hero .hero-cta .btn-primary {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    background: transparent;
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.card.hero .hero-cta .btn-primary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-1px);
+}
+
+.card.hero .hero-cta .btn-primary:active {
+    transform: translateY(0);
+}
+
+/* ==== States ==== */
+.card.hero.loading,
+.card.hero.error,
+.card.hero.empty {
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+    border-radius: 18px;
+    background: #f5f7fb;
+    color: #202124;
+    font-weight: 600;
+}
+
+/* ==== Responsivitet ==== */
+@media (max-width: 992px) {
+    .card.hero {
+        min-height: 280px;
+    }
+    .card.hero .hero-body {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .card.hero {
+        flex-direction: column;
+        min-height: unset;
+    }
+    .card.hero .hero-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+    .card.hero .hero-body {
+        width: 100%;
+        padding: 20px;
+    }
+    .card.hero .hero-sub {
+        align-items: flex-end;
+    }
+}

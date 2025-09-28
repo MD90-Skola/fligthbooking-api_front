@@ -8,10 +8,17 @@ export default defineConfig({
     port: 5173,          // FRONTEND-porten (inte 8080)
     strictPort: true,
     proxy: {
+
       '/api': {
         target: 'http://localhost:8080', // BACKEND
         changeOrigin: true
+      },
+
+      "/images": {
+        target: "http://localhost:8080",
+        changeOrigin: true,
       }
+
     }
   },
   optimizeDeps: { force: true }

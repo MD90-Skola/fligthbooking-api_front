@@ -1,0 +1,39 @@
+/* === Flight Card === */
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.card-img-top {
+    height: 140px;             /* 👈 mindre bild */
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 14px 16px;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.card-text {
+    font-size: 0.9rem;
+    color: #444;
+    margin-bottom: 8px;
+}
+
+.card .fw-bold {
+    font-size: 1rem;
+    color: #0b43d6;
+}

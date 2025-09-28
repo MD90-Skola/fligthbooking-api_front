@@ -1,0 +1,122 @@
+/* Yttre wrapper för att centrera chatten snyggt */
+.chatbot-wrap {
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: transparent;
+}
+
+/* Kortet runt chatten */
+.chatbot-card {
+    width: min(900px, 100%);
+    height: 520px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+}
+
+/* Header */
+.chatbot-header {
+    padding: 12px 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    background: linear-gradient(180deg, #f8f9fa, #ffffff);
+}
+
+/* Meddelandelista */
+.chatbot-messages {
+    padding: 16px;
+    overflow-y: auto;
+    background:
+            radial-gradient(1200px 200px at 50% -120px, rgba(0, 123, 255, 0.05), transparent 70%),
+            #fafafa;
+}
+
+/* Bubblor */
+.bubble {
+    max-width: 80%;
+    padding: 10px 12px;
+    margin: 8px 0;
+    border-radius: 12px;
+    line-height: 1.4;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+/* Användarens meddelanden */
+.bubble-user {
+    margin-left: auto;
+    background: #e8f3ff;
+    border: 1px solid #cfe2ff;
+}
+
+/* Assistentens meddelanden */
+.bubble-assistant {
+    margin-right: auto;
+    background: #f1f3f5;
+    border: 1px solid #e9ecef;
+}
+
+/* Inputbar */
+.chatbot-inputbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    background: #fff;
+}
+
+/* Textinput */
+.chatbot-input {
+    height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+    outline: none;
+    font: inherit;
+}
+
+.chatbot-input:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Skicka-knapp */
+.chatbot-send {
+    height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #0d6efd;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chatbot-send:hover {
+    filter: brightness(1.05);
+}
+
+/* Skärmläsare-only */
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    border: 0 !important;
+}
