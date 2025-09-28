@@ -1,109 +1,98 @@
-/* layout i boxen */
-.card-sorter {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 16px;
-    background: #ffffff;
-    border: 1px solid #e3e6eb;
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 16px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+/* Container: 50px hög och centrerad */
+.card-sorter{
+    display:flex;
+    align-items:center;           /* vertikalt i mitten */
+    justify-content:center;       /* horisontellt i mitten */
+    gap:10px;
+    padding:6px 10px;
+    height:50px; max-height:50px;
+    box-sizing:border-box;
+    overflow:hidden;               /* inget får sticka ut */
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    box-shadow:0 1px 3px rgba(0,0,0,.05);
+    font-size:13px; line-height:1.2;
+    white-space:nowrap;            /* håll allt på en rad */
 }
 
-.card-sorter .cs-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+/* Sektioner i raden */
+.card-sorter .cs-section{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    min-width:0;                   /* tillåt krymp */
 }
 
-.card-sorter .cs-inline {
-    gap: 6px;
+/* Sortera */
+.card-sorter .cs-sort .form-select{
+    padding-top:2px; padding-bottom:2px;
+    line-height:1.2;
+    height:auto;
 }
 
-.card-sorter .cs-flex {
-    flex: 1 1 280px;
-    min-width: 260px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+/* Pris (värdet kan trunkeras snyggt om det blir trångt) */
+.card-sorter .cs-price .cs-values{
+    max-width:160px;
+    overflow:hidden;
+    text-overflow:ellipsis;
 }
 
-.card-sorter .cs-label-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+/* Etiketter */
+.card-sorter .cs-label{
+    font-weight:600;
+    font-size:12px;
+    color:#111827;
 }
 
-.card-sorter .cs-label {
-    font-weight: 600;
-    font-size: 0.92rem;
+/* Slider – låg profil, fyller mellanrummet i mitten */
+.card-sorter .cs-sliders{
+    position:relative;
+    height:20px;
+    flex:1 1 320px;                /* fyll ut mitten men får krympa */
+    min-width:140px;
+}
+.card-sorter .cs-sliders input[type="range"]{
+    position:absolute; inset:0;
+    width:100%; height:20px; margin:0;
+    background:transparent;
+    pointer-events:none;           /* översta greppet tar klick */
+    -webkit-appearance:none; appearance:none;
 }
 
-.card-sorter .cs-reset {
-    font-size: 0.85rem;
+/* Thumb */
+.card-sorter .cs-sliders input[type="range"]::-webkit-slider-thumb{
+    pointer-events:auto;
+    -webkit-appearance:none; appearance:none;
+    height:12px; width:12px; border-radius:50%;
+    background:#0b43d6; border:2px solid #fff;
+    box-shadow:0 0 0 1px #0b43d6;
+}
+.card-sorter .cs-sliders input[type="range"]::-moz-range-thumb{
+    pointer-events:auto;
+    height:12px; width:12px; border-radius:50%;
+    background:#0b43d6; border:2px solid #fff;
+    box-shadow:0 0 0 1px #0b43d6;
 }
 
-/* sliderdelen */
-.card-sorter .cs-slider-row {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+/* Track */
+.card-sorter .cs-sliders input[type="range"]::-webkit-slider-runnable-track{
+    height:3px; background:#e5e7eb; border-radius:999px;
+}
+.card-sorter .cs-sliders input[type="range"]::-moz-range-track{
+    height:3px; background:#e5e7eb; border-radius:999px;
+}
+.card-sorter .cs-sliders input[type="range"]::-moz-range-progress{
+    height:3px; background:#0b43d6; border-radius:999px;
 }
 
-.card-sorter .cs-values {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.9rem;
-    color: #374151;
+/* Reset-knapp till höger om slidern */
+.card-sorter .cs-reset{
+    margin-left:6px;
+    padding:2px 10px;
+    border:1px solid #d1d5db;
+    background:#f9fafb;
+    border-radius:6px;
+    cursor:pointer;
 }
-
-.card-sorter .cs-sliders {
-    position: relative;
-    height: 28px;
-}
-
-.card-sorter .cs-sliders input[type="range"] {
-    position: absolute;
-    left: 0; right: 0;
-    width: 100%;
-    pointer-events: none;              /* lås “underst” range för klick */
-    background: transparent;
-    -webkit-appearance: none;
-    appearance: none;
-    height: 28px;
-    margin: 0;
-}
-
-/* gör att varje slider ändå går att dra */
-.card-sorter .cs-sliders input[type="range"]::-webkit-slider-thumb {
-    pointer-events: auto;              /* 👈 tillåt grepp */
-    -webkit-appearance: none;
-    appearance: none;
-    height: 18px; width: 18px;
-    border-radius: 50%;
-    background: #0b43d6;
-    border: 2px solid #fff;
-    box-shadow: 0 0 0 2px #0b43d6;
-}
-.card-sorter .cs-sliders input[type="range"]::-moz-range-thumb {
-    pointer-events: auto;
-    height: 18px; width: 18px;
-    border-radius: 50%;
-    background: #0b43d6;
-    border: 2px solid #fff;
-    box-shadow: 0 0 0 2px #0b43d6;
-}
-
-/* track-stil */
-.card-sorter .cs-sliders input[type="range"]::-webkit-slider-runnable-track {
-    height: 6px;
-    background: linear-gradient(90deg, #e5e7eb, #e5e7eb);
-    border-radius: 999px;
-}
-.card-sorter .cs-sliders input[type="range"]::-moz-range-track {
-    height: 6px;
-    background: #e5e7eb;
-    border-radius: 999px;
-}
+.card-sorter .cs-reset:hover{ background:#f3f4f6; }

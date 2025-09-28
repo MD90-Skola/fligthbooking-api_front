@@ -12,8 +12,6 @@ import "./Card-CSS/cardSorter.css";
 export default function CardSorter({
                                        sort,
                                        setSort,
-                                       onlyAvailable,
-                                       setOnlyAvailable,
                                        priceRange,
                                        setPriceRange,
                                        priceBounds,
@@ -49,8 +47,8 @@ export default function CardSorter({
 
     return (
         <div className="card-sorter">
-            {/* Sortering */}
-            <div className="cs-group">
+            {/* Sortera */}
+            <div className="cs-section cs-sort">
                 <label className="form-label m-0">Sortera:</label>
                 <select
                     className="form-select form-select-sm"
@@ -64,56 +62,45 @@ export default function CardSorter({
                 </select>
             </div>
 
-            {/* Endast lediga */}
-            <div className="cs-group cs-inline">
+            {/* Pris (värden) */}
+            <div className="cs-section cs-price">
+                <span className="cs-label">Pris:</span>
+                <span className="cs-values">{current.min}–{current.max} kr</span>
+            </div>
+
+            {/* Prisintervall (etikett) */}
+            <div className="cs-section">
+                <span className="cs-label">Prisintervall</span>
+            </div>
+
+            {/* Slider (fyller ut mitten) */}
+            <div className="cs-sliders">
                 <input
-                    id="onlyAvail"
-                    className="form-check-input"
-                    type="checkbox"
-                    checked={!!onlyAvailable}
-                    onChange={(e) => setOnlyAvailable(e.target.checked)}
+                    type="range"
+                    min={bounds.min}
+                    max={bounds.max}
+                    step={step}
+                    value={current.min}
+                    onChange={onMinChange}
+                    aria-label="Minpris"
                 />
-                <label className="form-check-label" htmlFor="onlyAvail">Endast lediga</label>
+                <input
+                    type="range"
+                    min={bounds.min}
+                    max={bounds.max}
+                    step={step}
+                    value={current.max}
+                    onChange={onMaxChange}
+                    aria-label="Maxpris"
+                />
             </div>
 
-            {/* Prisfilter */}
-            <div className="cs-group cs-flex">
-                <div className="cs-label-row">
-                    <span className="cs-label">Prisintervall</span>
-                    <button type="button" className="btn btn-link btn-sm p-0 cs-reset" onClick={resetPrice}>
-                        Nollställ
-                    </button>
-                </div>
-
-                <div className="cs-slider-row">
-                    <div className="cs-values">
-                        <span>{current.min} kr</span>
-                        <span>{current.max} kr</span>
-                    </div>
-
-                    {/* Dubbel-slider */}
-                    <div className="cs-sliders">
-                        <input
-                            type="range"
-                            min={bounds.min}
-                            max={bounds.max}
-                            step={step}
-                            value={current.min}
-                            onChange={onMinChange}
-                            aria-label="Minpris"
-                        />
-                        <input
-                            type="range"
-                            min={bounds.min}
-                            max={bounds.max}
-                            step={step}
-                            value={current.max}
-                            onChange={onMaxChange}
-                            aria-label="Maxpris"
-                        />
-                    </div>
-                </div>
-            </div>
+            {/* Reset till höger om slidern */}
+            <button type="button" className="btn btn-sm cs-reset" onClick={resetPrice}>
+                Nollställ
+            </button>
         </div>
     );
+
+
 }
