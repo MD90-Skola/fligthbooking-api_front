@@ -86,10 +86,7 @@ export default function Home() {
 
     return (
         <div className="container py-4">
-            <div className="home-hero">
-                <h1>Köp dina flygbiljetter ✈️</h1>
-                <p>Visa endast lediga flyg – ingen känslig data.</p>
-            </div>
+
 
             <CardChosen />
 
