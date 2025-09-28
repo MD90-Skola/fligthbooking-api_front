@@ -12,6 +12,10 @@
 
 
 
+/* Behåll din befintliga styling, lägg till detta om du vill vara säker på att headern inte "täcker" flybot-backdrop: */
+.app-header.sticky-top {
+    z-index: 1020; /* Bootstrap använder 1020 för sticky-top by default */
+}
 
 
 

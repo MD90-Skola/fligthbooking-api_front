@@ -1,0 +1,38 @@
+/* Gör huvudinnehållet smalare och centrerat */
+.content-wrapper {
+    /* justera hur smal du vill ha sidan */
+    max-width: 1200px;      /* prova 900–1000px tills det känns rätt */
+    margin: 0 auto;        /* centrerar */
+    padding-left: 16px;    /* lite luft mot kanter */
+    padding-right: 16px;
+}
+
+/* Valfritt: ännu smalare variant – lägg className="narrow" om du vill använda denna */
+.content-wrapper.narrow {
+    max-width: 840px;
+}
+
+/* Responsivt: på små skärmar ska den få ta hela bredden (med lite padding) */
+@media (max-width: 768px) {
+    .content-wrapper,
+    .content-wrapper.narrow {
+        max-width: 100%;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* Hjälp: gör bilder/iframes aldrig bredare än containern */
+.content-wrapper img,
+.content-wrapper video,
+.content-wrapper iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+body {
+    background: url('/4.svg') no-repeat center center fixed;
+    background-size: cover;
+}

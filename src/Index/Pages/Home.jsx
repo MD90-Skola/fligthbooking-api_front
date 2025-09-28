@@ -4,24 +4,24 @@ import "./Home.css";
 import CardHolder from "../../components/Card/cardHolder.jsx";
 import CardSorter from "../../components/Card/cardSorter.jsx";
 import CardChosen from "../../components/Card/cardChosen.jsx";
+import { getFlights, bookFlight } from "../../utils/api.js";
 
-import { getFlights, bookFlight, cancelFlight } from "../../utils/api.js";
+
+
 
 export default function Home() {
     const [flights, setFlights] = useState([]);
     const [sort, setSort] = useState("priceAsc");
-    const [onlyAvailable, setOnlyAvailable] = useState(false);
 
     // Pris-bounds (räknas från data) + valt intervall
     const [priceBounds, setPriceBounds] = useState({ min: 0, max: 0 });
     const [priceRange, setPriceRange] = useState({ min: 0, max: 0 });
 
-    // Hämta från backend (utan hårdkodning)
+    // Hämta endast LEDIGA flyg (ingen känslig data krävs)
     useEffect(() => {
-        getFlights({ onlyAvailable })
+        getFlights({ onlyAvailable: true })
             .then((data) => {
                 setFlights(data || []);
-                // Beräkna bounds från data
                 const prices = (data || [])
                     .map((f) => f?.price)
                     .filter((p) => typeof p === "number" && !Number.isNaN(p));
@@ -29,7 +29,6 @@ export default function Home() {
                     const min = Math.floor(Math.min(...prices));
                     const max = Math.ceil(Math.max(...prices));
                     setPriceBounds({ min, max });
-                    // Initiera valt intervall vid första load eller när onlyAvailable ändras
                     setPriceRange((prev) => ({
                         min: prev.min || min,
                         max: prev.max || max,
@@ -39,30 +38,20 @@ export default function Home() {
                     setPriceRange({ min: 0, max: 0 });
                 }
             })
-            .catch((err) => console.error("Failed to load flights", err));
-    }, [onlyAvailable]);
+            .catch((err) => console.error("Failed to load available flights", err));
+    }, []);
 
     const onBook = async (id) => {
         try {
             await bookFlight(id);
-            const data = await getFlights({ onlyAvailable });
+            const data = await getFlights({ onlyAvailable: true });
             setFlights(data);
         } catch (e) {
             console.error(e);
         }
     };
 
-    const onCancel = async (id) => {
-        try {
-            await cancelFlight(id);
-            const data = await getFlights({ onlyAvailable });
-            setFlights(data);
-        } catch (e) {
-            console.error(e);
-        }
-    };
-
-    // Filtrera + sortera i minnet (alternativt kan du skicka min/max till backend)
+    // Filtrera + sortera i minnet
     const visibleFlights = useMemo(() => {
         let arr = [...flights];
 
@@ -84,16 +73,11 @@ export default function Home() {
             const db = new Date(b?.departureTime || 0).getTime();
 
             switch (sort) {
-                case "priceAsc":
-                    return pa - pb;
-                case "priceDesc":
-                    return pb - pa;
-                case "departAsc":
-                    return da - db;
-                case "departDesc":
-                    return db - da;
-                default:
-                    return 0;
+                case "priceAsc":   return pa - pb;
+                case "priceDesc":  return pb - pa;
+                case "departAsc":  return da - db;
+                case "departDesc": return db - da;
+                default:           return 0;
             }
         });
 
@@ -104,23 +88,24 @@ export default function Home() {
         <div className="container py-4">
             <div className="home-hero">
                 <h1>Köp dina flygbiljetter ✈️</h1>
-                <p>Sök, filtrera och boka — allt live från din backend.</p>
+                <p>Visa endast lediga flyg – ingen känslig data.</p>
             </div>
 
             <CardChosen />
 
+            {/* Sort + prisfilter (utan “Endast lediga”, för vi visar redan bara lediga) */}
             <CardSorter
                 sort={sort}
                 setSort={setSort}
-                onlyAvailable={onlyAvailable}
-                setOnlyAvailable={setOnlyAvailable}
+                onlyAvailable={true}
+                setOnlyAvailable={() => {}}
                 priceRange={priceRange}
                 setPriceRange={setPriceRange}
                 priceBounds={priceBounds}
                 step={10}
             />
 
-            <CardHolder flights={visibleFlights} sort={sort} onBook={onBook} onCancel={onCancel} />
+            <CardHolder flights={visibleFlights} sort={sort} onBook={onBook} />
         </div>
     );
 }

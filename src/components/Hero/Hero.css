@@ -1,0 +1,37 @@
+/* Yttre ruta: max 1424 × 228, allt utanför beskärs */
+.hero-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1424px;
+    height: 228px;
+    overflow: hidden;
+    margin-inline: auto;
+    border-radius: 12px;              /* valfritt – snyggare */
+    border: 1px solid var(--bs-border-color, #e5e7eb);
+    background: var(--bs-body-bg, #fff);
+}
+
+/* Bilden: INGEN skala. Visas i originalstorlek. Endast en del syns i rutan. */
+.hero-img {
+    position: absolute;
+    top: var(--hero-y, 0px);          /* flytta utsnittet vertikalt vid behov */
+    left: var(--hero-x, 0px);         /* flytta utsnittet horisontellt vid behov */
+    width: auto;
+    height: auto;
+    max-width: none;                  /* säkerställ ingen nerskalning */
+    max-height: none;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* EXEMPEL: vill du centrera utsnittet istället för top-left?
+.hero-wrap.center .hero-img {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);  // fortfarande ingen skala – bara centrering
+}
+*/
+
+/* EXEMPEL: vill du pan: a lite åt höger/ner?
+.hero-wrap { --hero-x: -300px; --hero-y: -80px; }
+*/
