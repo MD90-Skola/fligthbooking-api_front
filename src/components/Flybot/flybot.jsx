@@ -15,7 +15,10 @@ export default function Flybot() {
         return () => window.removeEventListener("keydown", onKey);
     }, []);
 
-    // Klick utanför stänger
+
+
+
+    // klick utanför stänger
     useEffect(() => {
         if (!open) return;
         const onDoc = (e) => {
@@ -26,6 +29,23 @@ export default function Flybot() {
         document.addEventListener("mousedown", onDoc);
         return () => document.removeEventListener("mousedown", onDoc);
     }, [open]);
+
+
+// öppnar chatten vid kick på buttons
+    useEffect(() => {
+        const openHandler = () => setOpen(true);
+        window.addEventListener("ui:openChat", openHandler);
+        return () => window.removeEventListener("ui:openChat", openHandler);
+    }, []);
+
+
+    useEffect(() => {
+        const openHandler = () => setOpen(true);
+        window.addEventListener("ui:openChat", openHandler);
+        return () => window.removeEventListener("ui:openChat", openHandler);
+    }, []);
+
+
 
 
 

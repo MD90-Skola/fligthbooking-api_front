@@ -9,6 +9,15 @@ export default function CardChosen() {
     const [loading, setLoading] = useState(true);
     const [error, setError]   = useState(null);
 
+
+
+
+
+
+
+
+
+
     useEffect(() => {
         let alive = true;
         (async () => {
@@ -50,8 +59,31 @@ export default function CardChosen() {
                     {origin ?? "—"} → {destination ?? "—"} · {fmtDT(departureTime)} → {fmtDT(arrivalTime)}
                 </p>
                 <div className="hero-cta">
-                    <a className="btn-primary" href={`/flights/${flight.id}`}>Boka nu</a>
+                    <a
+                        className="btn-primary"
+                        href={`/flights/${flight.id}`}
+                        onClick={(e) => {
+                            e.preventDefault();
+                            const human = flight?.flightNumber
+                                ? String(parseInt(String(flight.flightNumber).replace(/\D/g, ''), 10))
+                                : String(flight?.id);
+
+                            window.dispatchEvent(new Event("ui:openChat"));
+                            window.dispatchEvent(new CustomEvent("chat:showCard", {
+                                detail: { id: Number(human) }
+                            }));
+
+
+
+                        // optional navigate after a moment:
+                            // setTimeout(() => (window.location.href = `/flights/${flight.id}`), 300);
+                        }}
+
+                    >
+                        Boka nu
+                    </a>
                 </div>
+
             </div>
         </div>
     );

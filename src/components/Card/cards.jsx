@@ -1,5 +1,6 @@
 import React from "react";
-import { fmtPrice } from "../../utils/format.js"; // behåll din prisformattering
+import { openChat, showFlightCard } from "../../services/chatBus";
+import { fmtPrice } from "../../utils/format.js";
 
 // Lokal formatterare: DD-MM-YYYY HH:MM
 function fmtDT_DDMMYYYY_HHMM(value) {
@@ -15,10 +16,19 @@ function fmtDT_DDMMYYYY_HHMM(value) {
     return `${DD}-${MM}-${YYYY} ${HH}:${mm}`;
 }
 
-// Truncation av långa texter (slice + “…”)
+// Trunca långa texter
 function truncate(txt, max = 18) {
     if (!txt) return "—";
     return txt.length > max ? txt.slice(0, max - 1) + "…" : txt;
+}
+
+// Extrahera ett "mänskligt" flightnummer (t.ex. "FL006" → 6)
+function getHumanFlightNo(flightNumber, fallbackId) {
+    if (flightNumber) {
+        const digits = String(flightNumber).replace(/\D/g, "");
+        if (digits) return Number.parseInt(digits, 10);
+    }
+    return Number(fallbackId);
 }
 
 export default function Card({ flight, onBook, onCancel }) {
@@ -33,7 +43,7 @@ export default function Card({ flight, onBook, onCancel }) {
         arrivalTime,
         price,
         imageUrl,
-        status, // t.ex. "AVAILABLE" / "BOOKED" / "CANCELLED"
+        status, // "AVAILABLE" / "BOOKED" / "CANCELLED"
     } = flight;
 
     const title = truncate(destination, 20);
@@ -41,6 +51,16 @@ export default function Card({ flight, onBook, onCancel }) {
     const arr = fmtDT_DDMMYYYY_HHMM(arrivalTime);
     const priceText = typeof price === "number" ? fmtPrice(price) : "—";
     const isAvailable = String(status || "").toUpperCase() === "AVAILABLE";
+
+    const handleBookClick = () => {
+        // Öppna chatten + visa bara detta flight som fokuserat kort
+        const human = getHumanFlightNo(flightNumber, id);
+        openChat();
+        showFlightCard(human);
+
+        // Valfritt: låt appens egna onBook fortsätta göra sitt (t.ex. navigera/logga)
+        onBook?.(id);
+    };
 
     return (
         <div className="card h-100">
@@ -54,10 +74,13 @@ export default function Card({ flight, onBook, onCancel }) {
             )}
 
             <div className="card-body d-flex flex-column">
-                {/* Titelrad: Destination + #FlightNumber + status-dot */}
+                {/* Titelrad */}
                 <div className="d-flex align-items-center justify-content-between mb-1">
                     <h5 className="card-title mb-0">
-                        {title} {flightNumber ? <span className="text-muted">#{flightNumber}</span> : null}
+                        {title}{" "}
+                        {flightNumber ? (
+                            <span className="text-muted">#{flightNumber}</span>
+                        ) : null}
                     </h5>
                     <span
                         className={`status-dot ${isAvailable ? "green" : "red"}`}
@@ -66,29 +89,26 @@ export default function Card({ flight, onBook, onCancel }) {
                     />
                 </div>
 
-                {/* Tider på varsin rad */}
+                {/* Tider */}
                 <p className="card-text mb-2">
                     {dep}
                     <br />
                     {arr}
                 </p>
 
-                {/* (Valfritt) Rutt i liten stil */}
+                {/* Rutt */}
                 {(origin || destination) && (
                     <div className="small text-muted mb-2">
                         {origin || "—"} → {destination || "—"}
                     </div>
                 )}
 
-                {/* Pris + knappar längst ned */}
+                {/* Pris + knappar */}
                 <div className="mt-auto d-flex justify-content-between align-items-center">
                     <span className="fw-bold">{priceText}</span>
                     <div className="btn-group">
                         {onBook && (
-                            <button
-                                className="btn btn-success btn-sm"
-                                onClick={() => onBook(id)}
-                            >
+                            <button className="btn btn-success btn-sm" onClick={handleBookClick}>
                                 Boka
                             </button>
                         )}
