@@ -1,106 +1,269 @@
-/* Skärmläsare-only */
-.sr-only {
-    position: absolute;
-    width: 1px; height: 1px;
-    padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0,0,0,0);
-    white-space: nowrap; border: 0;
+/* ========== FÄRG/TEMA ========== */
+:root {
+    --grad: linear-gradient(135deg, #4facfe 0%, #00f2fe 55%, #2196f3 100%);
+    --panel-bg: var(--grad);         /* hel panel i din gradient */
+    --glass: rgba(255,255,255,0.18); /* glasig overlay */
+    --white-80: rgba(255,255,255,0.8);
+    --white-60: rgba(255,255,255,0.6);
+    --ink: #0b1324;
 }
 
-/* Rund FAB-knapp (nederhörn) */
+/* ========== ROOT & FAB ========== */
+.flybot-root {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1060;
+    pointer-events: none; /* blockar inte sidan när stängd */
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
 .flybot-fab {
-    position: fixed;
-    right: 20px;
-    bottom: 24px;
-    width: 64px; height: 64px;
-    border-radius: 50%;
+    pointer-events: auto;
+    width: 56px; height: 56px;
+    border-radius: 999px;
+    display: grid; place-items: center;
     border: none;
-    background: linear-gradient(135deg, #0b43d6 0%, #0047ff 100%);
+    background: var(--grad);
     color: #fff;
-    box-shadow: 0 14px 28px rgba(0,0,0,.22);   /* lite "hoover" shadow */
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    z-index: 1300; /* över header (1020) */
-    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    box-shadow: 0 12px 34px rgba(0,0,0,.35);
+    transition: transform .18s ease, box-shadow .18s ease;
 }
-.flybot-fab:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(0,0,0,.26); }
-.flybot-fab:active { transform: translateY(0); }
-.flybot-fab .plane { font-size: 22px; }
+.flybot-fab:hover { transform: translateY(-2px) scale(1.03); }
+.flybot-fab.active { box-shadow: 0 16px 44px rgba(0,0,0,.45); }
+.flybot-fab-icon { font-size: 26px; }
 
-/* Backdrop när panelen är öppen (klick stänger) */
-.flybot-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(17,24,39,.25);
-    backdrop-filter: blur(2px);
-    z-index: 1298; /* under panel, över header */
-}
-
-/* Panel (chatt) – höger nedre hörn */
+/* ========== PANEL (gradient på HELA) ========== */
 .flybot-panel {
-    position: fixed;
-    right: 20px;
-    bottom: 100px; /* lämna plats för FAB-knappen */
-    width: min(380px, calc(100vw - 32px));
-    height: 60vh;
-    max-height: 620px;
-    border-radius: 16px;
+    pointer-events: auto;
+    position: absolute;
+    right: 0;
+    bottom: 68px; /* ovanför FAB */
+    width: min(192vw, 520px);
+    height: min(172vh, 640px);
+    min-height: 400px;
+    background: var(--panel-bg);
+    color: #fff;
+    border-radius: 18px;
     overflow: hidden;
-    background: #ffffff;
-    color: #111827;
-    box-shadow: 0 20px 44px rgba(0,0,0,.28);
+    box-shadow: 0 24px 80px rgba(0,0,0,.35);
+
+    /* show/hide */
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+    transition: opacity .18s ease, transform .18s ease;
+    display: none;
+}
+.flybot-panel.show { display: flex; flex-direction: column; opacity: 1; transform: translateY(0) scale(1); }
+
+/* ========== HEADER ========== */
+.flybot-header {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px;
+    background: rgba(0,0,0,0.15);           /* lätt mörk glas så text syns */
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.flybot-header .header-left { display: flex; align-items: center; gap: 10px; }
+.flybot-header .icon-wrap {
+    width: 32px; height: 32px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.2); color: #fff; font-size: 18px;
+}
+.flybot-header .titles { display: flex; flex-direction: column; line-height: 1.1; }
+.flybot-header .title { font-size: 15px; font-weight: 700; }
+.flybot-header .subtitle { font-size: 12px; color: var(--white-80); }
+.flybot-close {
+    background: transparent; border: none; color: #fff; font-size: 20px; cursor: pointer;
+    display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px;
+}
+.flybot-close:hover { background: rgba(255,255,255,.15); }
+
+/* ========== BODY (innehåller ChatUI) ========== */
+.flybot-body {
+    flex: 1 1 auto;
+    display: flex; min-height: 0;
+    /* Ingen padding här – ChatUI sköter spacing */
+}
+
+/* ========== ChatUI layout ========== */
+.chatui {
     display: flex;
     flex-direction: column;
-    animation: flybot-pop .14s ease;
-    z-index: 1299; /* över backdrop */
-}
-@keyframes flybot-pop {
-    from { transform: translateY(8px); opacity: 0; }
-    to   { transform: translateY(0);   opacity: 1; }
+    width: 100%;
+    /* Glasad bakgrund inne i body så bubblor poppar mot gradienten */
+    background: rgba(0,0,0,0.15);
 }
 
-/* Header med titel + stäng-kryss */
-.flybot-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.chatui-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px;
+    scroll-behavior: smooth;
+}
+
+/* Meddelande-rader */
+.row.msg { display: flex; margin: 8px 0; }
+
+/* Bubblor: vänster = bot, höger = du */
+.bubble {
+    max-width: 98%;
     padding: 10px 12px;
-    background: #0b43d6;
+    border-radius: 16px;
+    line-height: 1.45;
+    word-break: break-word;
+    white-space: pre-wrap;
+    font-size: 15px;
+    backdrop-filter: blur(2px);
+}
+.from-assistant { justify-content: flex-start; }
+.from-assistant .bubble.assistant {
+    background: rgba(255,255,255,0.92);
+    color: var(--ink);
+    border-top-left-radius: 6px;
+}
+.from-user { justify-content: flex-end; }
+.from-user .bubble.user {
+    background: linear-gradient(135deg, #3ea1ff 0%, #00d8ff 60%, #1e88e5 100%);
+    color: #fff;
+    border-top-right-radius: 6px;
+}
+
+/* Typing-indikator */
+.bubble.typing { display: inline-flex; gap: 4px; align-items: center; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: #e2e8f0; opacity: .8; animation: blink 1.2s infinite ease-in-out; }
+.dot:nth-child(2){ animation-delay:.15s } .dot:nth-child(3){ animation-delay:.3s }
+@keyframes blink { 0%,80%,100%{opacity:.3} 40%{opacity:1} }
+
+/* ========== FOOTER: ENDA stället med knappar + input ========== */
+.chatui-footer {
+    flex: 0 0 auto;
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 8px 10px;
+    background: rgba(0,0,0,0.18);         /* glasat lager över gradienten */
+    border-top: 1px solid rgba(255,255,255,0.18);
+}
+
+/* “Chips” snabbknappar */
+.quick-inline { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255,255,255,0.20);
+    box-shadow: 0 3px 12px rgba(0,0,0,.18);
+    transition: transform .12s ease, background .2s ease;
+    cursor: pointer;
+}
+.chip:hover { transform: translateY(-1px); background: rgba(255,255,255,0.32); }
+
+/* Input + send-knapp (kompakt) */
+.chatui-form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+}
+.chatui-input {
+    resize: none;
+    max-height: 140px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 10px 12px;
+    line-height: 1.4;
+    background: rgba(255,255,255,0.14);
     color: #fff;
 }
-.flybot-title {
+.chatui-input::placeholder { color: var(--white-60); }
+
+.send-btn {
+    border: none;
+    border-radius: 14px;
+    padding: 10px 14px;
+    background: #1976d2;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(0,0,0,.22);
+    transition: transform .12s ease, background .2s ease;
+    cursor: pointer;
+}
+.send-btn:hover { transform: translateY(-1px); background: #1565c0; }
+.send-btn:disabled { opacity: .7; cursor: default; transform: none; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+    .flybot-panel { width: min(96vw, 420px); height: min(70vh, 560px); }
+    .bubble { max-width: 88%; font-size: 14px; }
+}
+
+
+/* ====== Klickbar flight-lista i bot-svar ====== */
+.flight-list {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 8px;
     display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.flight-item {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    grid-template-rows: auto auto;
+    gap: 4px 10px;
     align-items: center;
-    gap: 8px;
+
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,.06);
+    background: #ffffff;
+    color: #0b1324;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.flight-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0,0,0,.12);
+}
+
+.flight-id {
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(33,150,243,.12);
+    color: #0b1324;
+}
+
+.flight-code {
     font-weight: 700;
 }
-.flybot-title .plane.small { font-size: 16px; }
 
-.flybot-close {
-    background: rgba(255,255,255,.18);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,.24);
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    display: grid; place-items: center;
-    cursor: pointer;
-    font-size: 18px; line-height: 1;
-    transition: background .12s ease, transform .12s ease;
-}
-.flybot-close:hover { background: rgba(255,255,255,.28); transform: rotate(90deg); }
-
-/* Inre chatt-yta */
-.flybot-body {
-    flex: 1;
-    min-height: 0;
-    background: #f8fafc;
-    display: flex;
-    flex-direction: column;
+.flight-dest {
+    grid-column: 3 / 4;
+    font-weight: 600;
 }
 
-/* Mörkt läge (valfritt) */
-@media (prefers-color-scheme: dark) {
-    .flybot-panel { background: #111827; color: #e5e7eb; }
-    .flybot-body { background: #0f172a; }
+.flight-depart {
+    grid-column: 1 / 3;
+    font-size: 12px;
+    opacity: .8;
 }
+
+.flight-price {
+    grid-column: 3 / 4;
+    justify-self: end;
+    font-weight: 700;
+}
+
+.flight-hint {
+    margin-top: 6px;
+    font-size: 12px;
+    opacity: .85;
+}
+

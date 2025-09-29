@@ -2,7 +2,11 @@ import React from "react";
 import ChatUI from "./ChatUI";
 import { useChatActions, useChatState } from "../../store/ChatContext";
 
-export default function ChatContainer({ mode = "compact" }) {
+/**
+ * Behåller din backendkoppling via context.
+ * Vi skickar "quick" vidare till ChatUI så de kan renderas ovanför input om du vill.
+ */
+export default function ChatContainer({ mode = "compact", quick = [] }) {
     const { messages, loading, error } = useChatState();
     const { send } = useChatActions();
 
@@ -12,6 +16,7 @@ export default function ChatContainer({ mode = "compact" }) {
             loading={loading}
             error={error}
             onSend={send}
+            quick={quick}
             mode={mode}
         />
     );
