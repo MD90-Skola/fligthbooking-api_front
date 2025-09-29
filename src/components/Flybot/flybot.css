@@ -267,3 +267,37 @@
     opacity: .85;
 }
 
+/* Avboka inline-prompt */
+.cancel-form {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 6px;
+    align-items: center;
+}
+.cancel-input {
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 8px 10px;
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+}
+.cancel-input::placeholder { color: rgba(255,255,255,0.7); }
+.cancel-send {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 12px;
+    background: #ff5c5c;
+    color: #fff;
+    font-weight: 700;
+}
+.cancel-cancel {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+
+.bubble.assistant.success { background: #e8f5e9; color: #1b5e20; }
+.bubble.assistant.error   { background: #ffebee; color: #b71c1c; }

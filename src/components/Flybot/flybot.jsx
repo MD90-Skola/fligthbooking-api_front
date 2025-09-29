@@ -27,12 +27,15 @@ export default function Flybot() {
         return () => document.removeEventListener("mousedown", onDoc);
     }, [open]);
 
-    // Enda källan för “snabbknappar” – skickas via ChatUI (inte här)
+
+
     const quick = [
-        { label: "Lediga flyg", text: "Visa lediga flyg idag" },
-        { label: "Avgångar", text: "Vilka avgångar just nu?" },
-        { label: "Billigast i veckan", text: "Billigaste flyg den här veckan" },
+        { label: "Lediga flyg",       text: "visa lediga flyg idag" },
+        { label: "Flyg till Spanien", text: "visa flyg till spanien" },
+        { label: "Avboka",            text: "__PROMPT_AVBOKA__" }, // öppnar e-postprompt i ChatUI
     ];
+
+
 
     return (
         <div className={`flybot-root ${open ? "is-open" : ""}`}>
